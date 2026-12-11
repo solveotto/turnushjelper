@@ -33,6 +33,8 @@ venv/bin/alembic downgrade -1          # roll back one migration
 venv/bin/alembic revision --autogenerate -m "description"  # generate from model changes
 ```
 
+**Do not run the full test suite (`venv/bin/pytest` with no path) until the user has said the changes are tested and OK.** They test by hand first. Until then, run at most the test file or single test that covers what you changed. This overrides the full-suite runs in the `execute-brief` and `import-rutetermin` skills (the baseline before starting, after each task, and at the finish): skip them and say in your report that you skipped them.
+
 ## Environment Setup
 
 Copy `.env.example` to `.env`. Minimum required for local dev:
